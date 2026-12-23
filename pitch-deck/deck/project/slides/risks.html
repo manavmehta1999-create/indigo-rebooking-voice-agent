@@ -1,0 +1,10 @@
+<section id="risks">
+<p class="eyebrow">9 · Risks and guardrails</p>
+<h2>The three ways this could hurt a passenger, and what stops each</h2>
+<div>
+<div class="risk"><div><h3>Acting without consent</h3><p>Rebooking or refunding on a “maybe”</p></div><p>Rebook only after the exact flight is read back and the passenger says a clear yes; refund only after every option is declined. Never both on one call. Found in testing: v1 refunded without verifying. Fixed with hard rules, retested: pass.</p></div>
+<div class="risk"><div><h3>Wrong or invented data</h3><p>Misheard PNR, made-up seat or amount</p></div><p>A PNR must be exactly 6 characters, or the agent asks for it to be spelled again (“S for Sugar”). Flights, seats, amounts and refund numbers are read from the API reply, never generated.</p></div>
+<div class="risk"><div><h3>Privacy and dead ends</h3><p>Data leaked, or a stuck passenger</p></div><p>Nothing about the booking is said before verification succeeds. Two failed checks, a request for a person, or a system error (401, 503, timeout) lead straight to a human, with no further tool calls.</p></div>
+</div>
+<aside>A head of support will ask what goes wrong. These are the three that matter to a passenger. For each, the guardrail lives in the agent’s rules and was tested: the consent one was a real bug we caught in testing, which is exactly why the pilot starts in shadow mode.</aside>
+</section>

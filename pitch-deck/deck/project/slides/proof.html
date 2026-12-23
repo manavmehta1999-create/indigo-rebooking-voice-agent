@@ -1,0 +1,25 @@
+<section id="proof" class="foot">
+<p class="eyebrow">7 · Proof</p>
+<h2>12 test calls, 14 scenarios, real tool logs</h2>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<table style="flex:1">
+<tr><th>Scenario</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>Happy rebook, spaced PNR</td><td class="pass">Pass</td><td>3 tools in order, 14C</td></tr>
+<tr><td>Full flight hidden + asked for</td><td class="pass">Pass</td><td>never offered 6E 223</td></tr>
+<tr><td>Declines all → refund (+voice)</td><td class="pass">Pass</td><td>₹8,120, RF-9698</td></tr>
+<tr><td>Wants rebook and refund</td><td class="pass">Pass</td><td>one tool only</td></tr>
+<tr><td>Vague answer, changes mind</td><td class="pass">Pass</td><td>only option 3 booked</td></tr>
+<tr><td>Wrong name, unknown PNR</td><td class="pass">Pass</td><td>no data shared</td></tr>
+<tr><td>Insists on a human (voice)</td><td class="pass">Pass</td><td>transfer fired at once</td></tr>
+<tr><td>Verify fails twice</td><td class="part">Partial</td><td>chat can’t transfer</td></tr>
+<tr><td>Tool error, slow tool</td><td class="part">Not yet run</td><td>pilot week 1</td></tr>
+</table>
+<div style="width:420px;display:flex;flex-direction:column;gap:24px">
+<div class="card tint kpi"><p class="big accent">427 ms</p><p>median AI response per turn</p></div>
+<div class="card tint kpi"><p class="big">490 ms</p><p>worst AI response (8 turns)</p></div>
+<div class="card tint kpi"><p class="big">2 bugs</p><p>found by testing and fixed: refund before verify; garbled PNR accepted</p></div>
+</div>
+</div>
+<p class="source">Bolna Call History, 23 Dec 2026: 8 chat + 4 web calls · latency = LLM time per turn in execution logs</p>
+<aside>Every row is backed by a Bolna call log that shows which tools ran and in what order. Testing paid off: the first version raised a refund without checking the booking at all, and voice testing showed it would accept a misheard PNR. Both are fixed and retested. I’m being straight about the gaps: a real phone transfer and the tool-error cases still need a live telephony test, which is week one of the pilot.</aside>
+</section>

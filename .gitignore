@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+credentials/
+*credentials*.json
+*.pem
+*.key
+id_rsa*
+# Paste-ready tool JSONs contain the real bearer token
+bolna/tool-configs/.paste-ready/
+# Personal recordings and sensitive logs
+recordings/
+*.mp3
+*.wav
+*.m4a
+*.mp4
+logs/
+*.log
+# OS
+.DS_Store
+docs/source/*.mp4
+docs/source/*.pdf

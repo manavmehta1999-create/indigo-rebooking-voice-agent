@@ -1,0 +1,24 @@
+<section id="flow">
+<p class="eyebrow">5 · Call flow</p>
+<h2>One happy path, four guarded exits</h2>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:56px">
+<div class="step"><p>Say who and why</p></div>
+<svg class="arrow" viewBox="0 0 40 24" aria-label="then"><path d="M2 12h30M24 4l10 8-10 8" stroke="#2F5BEA" stroke-width="3" fill="none"/></svg>
+<div class="step"><p>Ask PNR + last name</p></div>
+<svg class="arrow" viewBox="0 0 40 24" aria-label="then"><path d="M2 12h30M24 4l10 8-10 8" stroke="#2F5BEA" stroke-width="3" fill="none"/></svg>
+<div class="step key"><p>Verify</p><p class="tool">get_booking</p></div>
+<svg class="arrow" viewBox="0 0 40 24" aria-label="then"><path d="M2 12h30M24 4l10 8-10 8" stroke="#2F5BEA" stroke-width="3" fill="none"/></svg>
+<div class="step key"><p>Explain + offer ≤3</p><p class="tool">alternatives</p></div>
+<svg class="arrow" viewBox="0 0 40 24" aria-label="then"><path d="M2 12h30M24 4l10 8-10 8" stroke="#2F5BEA" stroke-width="3" fill="none"/></svg>
+<div class="step"><p>Read back, clear “yes”</p></div>
+<svg class="arrow" viewBox="0 0 40 24" aria-label="then"><path d="M2 12h30M24 4l10 8-10 8" stroke="#2F5BEA" stroke-width="3" fill="none"/></svg>
+<div class="step key"><p>Rebook, read seat</p><p class="tool">rebook_flight</p></div>
+</div>
+<div class="row">
+<div class="edge"><h3>No match (404)</h3><p>Shares nothing. Asks to spell PNR and name again. Second miss: <b>Transfer Call</b>.</p></div>
+<div class="edge"><h3>Flight full (409)</h3><p>Never offers 0-seat flights. If asked, says it’s full and re-offers what’s free. New yes needed.</p></div>
+<div class="edge"><h3>Declines all</h3><p>Offers a full refund. Only on a clear yes: <b>refund_booking</b>, reads amount and refund number.</p></div>
+<div class="edge"><h3>Wants a human</h3><p>Transfers at once. No further tool calls.</p></div>
+</div>
+<aside>The happy path is six steps. The agent never skips verification and never acts without reading the choice back and hearing a clear yes. The four cards are the exits: a failed match, a full flight, a passenger who wants none of the options, and a passenger who wants a person. Rebooking and refund are mutually exclusive, so one call can never do both.</aside>
+</section>
