@@ -56,3 +56,6 @@ Estimated reply after the passenger stops ≈ 1.0 s median (500 ms endpointing +
 - Tool error (401/503) and slow tool not live-tested; handled in the prompt's failure line.
 - LLM provider fallback: Bolna allows switching model; gpt-4.1-mini must be migrated by 31 Dec 2026 per Bolna.
 - Room noise: in one automated voice test, background speech confused STT; the agent refused to act on unclear input (safe).
+
+## Extra edge cases
+6 more chat tests (off-topic, fake authority, compensation, Hindi, refund-after-rebook): 6/6 pass. See tests/conversation-transcripts/E01-edge-cases-chat.md.

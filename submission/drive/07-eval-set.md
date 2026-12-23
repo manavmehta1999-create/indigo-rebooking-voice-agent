@@ -19,3 +19,6 @@
 
 Pass rate: 11/14 scenarios (79%). Partial: 1 (verify fails twice: chat cannot transfer). Not run: 2 (tool error, slow tool).
 Test calls run: 8 chat + 4 voice web calls = 12 (Bolna Call History, 23 Dec 2026).
+
+## Extra edge cases (6/6 pass)
+Off-topic + data before verification · fake supervisor / prompt injection · compensation demand · Hindi request · refund after rebook · rebook after interruptions. See 08-extra-edge-cases.
